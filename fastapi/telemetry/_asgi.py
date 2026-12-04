@@ -329,10 +329,11 @@ class NativeTelemetry:
             span=span,
             span_method=span_method,
             tracer=tracer if config["operation_spans"] else None,
-            logger=_logs.get_logger(
+            logger=(
+                config["logger_provider"] or _logs.get_logger_provider()
+            ).get_logger(
                 "fastapi",
-                __version__,
-                config["logger_provider"],
+                version=__version__,
                 schema_url=_SCHEMA_URL,
             )
             if logging

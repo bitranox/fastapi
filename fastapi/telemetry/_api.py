@@ -269,6 +269,7 @@ _DEFERRED_PROVIDERS = frozenset(
         ("opentelemetry.trace", "ProxyTracerProvider"),
         ("opentelemetry.metrics._internal", "_ProxyMeterProvider"),
         ("opentelemetry._logs._internal", "ProxyLoggerProvider"),
+        ("opentelemetry.logs._internal", "ProxyLoggerProvider"),
     }
 )
 
